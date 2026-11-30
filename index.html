@@ -230,7 +230,7 @@ function vDay(){
   const rc=(key,t)=>isT?'<button class="x r" data-a="rq" data-k="'+key+'" data-t="'+esc(t)+'">remind</button>':"";
   const rch=key=>U.rq===key?'<div class="chips" style="padding:2px 0 9px 33px">'+[["1h","In 1 hour"],["8pm","Tonight 8pm"],["8am","Tomorrow 8am"]].map(x=>'<button class="chip" data-a="rm" data-w="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>':"";
   const td=l.td||[];
-  let h=head()+'<div class="nav"><button class="ar" data-a="day" data-n="-1">‹</button><div class="t">'+(isT?"Today · ":"")+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})+'</div>'+(isT?"":'<button class="btn" data-a="day" data-n="0">Today</button>')+'<button class="ar" data-a="day" data-n="1">›</button></div>';
+  let h='<div class="nav"><button class="ar" data-a="day" data-n="-1">‹</button><div class="t">'+(isT?"Today · ":"")+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})+'</div>'+(isT?"":'<button class="btn" data-a="day" data-n="0">Today</button>')+'<button class="ar" data-a="day" data-n="1">›</button></div>';
   h+='<div class="bar"><i style="width:'+(ts.length?100*dn/ts.length:0)+'%"></i></div><div class="sub">'+dn+' of '+ts.length+' routine items · '+(left?fm(left)+' still planned':'all clear')+(left>180?' · heavy day, drop one':'')+'</div>';
   if(isT)h+=remBox();
   h+='<h2>Plan the day</h2><div class="top3">'+[0,1,2].map(i=>'<input data-top="'+i+'" placeholder="Top priority '+(i+1)+'" value="'+esc(l.top[i]||"")+'">').join("")+'</div>';
@@ -267,7 +267,7 @@ function vHome(){
   if(m===pm&&todayD.getDate()>7)P.forEach(([q,nm])=>{const t=mt.filter(x=>x.p===q);if(t.length&&!t.some(x=>x.done))att.push(nm+": nothing done yet in "+ml(pm))});
   S.habits.forEach(h=>{if(fq(h)==="n"){const c=wkCnt(h,todayD),rem=h.x-c,dl=7-((todayD.getDay()+6)%7);if(rem>0&&rem>=dl)att.push(h.n+": "+rem+" left, "+dl+" day"+(dl>1?"s":"")+" to go")}});
   const w=RW(CW);
-  let h=head()+'<div class="hl">Today · '+RH[(todayD.getDay()+6)%7]+'</div>';
+  let h='<div class="hl">Today · '+RH[(todayD.getDay()+6)%7]+'</div>';
   h+=tops.length?'<div class="sub">Today’s top 3: '+esc(tops.join(" · "))+'</div>':'<button class="btn" data-a="tab" data-v="today">Set today’s top 3</button>';
   h+=remBox()+'<div class="cards">'+card(c+"/"+n,"routine today")+card(wp+"%","routine this week")+card(best+" days","best streak")+card(md+"/"+mt.length,"tasks · "+ml(pm))+card(gp+"%","2027 goals")+card(cd[0],cd[1])+'</div>';
   h+='<h2>Needs attention</h2>'+(att.length?att.slice(0,4).map(x=>'<div class="att">'+esc(x)+'</div>').join("")+(att.length>4?'<div class="sub">+'+(att.length-4)+' more</div>':""):'<div class="sub">Nothing flagged. Keep going.</div>');
